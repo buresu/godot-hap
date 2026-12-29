@@ -20,6 +20,7 @@ else()
     set(ARCH "x86_32")
 endif()
 
+set(GODOTCPP_DEFAULT_API_VERSION "4.3")
 add_subdirectory("${PROJECT_SOURCE_DIR}/lib/godot-cpp")
 
 set(SNAPPY_BUILD_TESTS OFF CACHE BOOL "" FORCE)
