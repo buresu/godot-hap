@@ -275,7 +275,7 @@ void VideoStreamPlaybackHap::open(const String &p_path) {
     double accumulated = 0.0;
     for (unsigned int i = 0; i < _frame_count; i++) {
         unsigned frame_bytes = 0, timestamp = 0, duration = 0;
-        MP4D_file_offset_t offset = MP4D_frame_offset(&_mp4, _video_track, i, &frame_bytes, &timestamp, &duration);
+        MP4D_file_offset_t offset = MP4D_frame_offset(&_mp4, _video_track, i, &frame_bytes, nullptr, &timestamp, &duration, nullptr);
         _frames[i].offset = offset;
         _frames[i].size = frame_bytes;
         _frames[i].time = static_cast<double>(timestamp) / timescale;
